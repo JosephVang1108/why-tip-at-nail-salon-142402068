@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Block the legacy redirect stub from being indexed (it 301s to the clean URL)
+Disallow: /why-tip-at-nail-salon-1898.html
+
+Sitemap: https://springfieldeyelashextensions.com/why-tip-at-nail-salon/sitemap.xml

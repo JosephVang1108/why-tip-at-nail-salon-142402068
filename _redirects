@@ -1,0 +1,17 @@
+# Netlify / Cloudflare Pages redirects
+# Format: <from>  <to>  <status>
+# Old WordPress-style article URL -> clean URL (permanent)
+/why-tip-at-nail-salon-1898.html   /why-tip-at-nail-salon.html   301
+/why-tip-at-nail-salon-1898        /why-tip-at-nail-salon.html   301
+
+# Extensionless / trailing-slash friendly URLs
+/why-tip-at-nail-salon             /why-tip-at-nail-salon.html   301
+/why-tip-at-nail-salon/            /why-tip-at-nail-salon.html   301
+/home                              /index.html                   301
+/contact                           /contact.html                 301
+/privacy                           /privacy.html                 301
+/terms                             /terms.html                   301
+/sitemap                           /sitemap.html                 301
+
+# Catch-all -> custom 404 (keeps the 404 status code)
+/*                                 /404.html                     404

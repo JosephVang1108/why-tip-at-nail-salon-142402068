@@ -1,0 +1,33 @@
+# Apache / cPanel configuration for Nails Salon Tips
+# ---------------------------------------------------
+
+# Custom 404 page (no more default "Not Found" screens)
+ErrorDocument 404 /404.html
+
+Options +FollowSymLinks
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# 301 redirect the old WordPress-style article URL to the clean URL
+RewriteRule ^why-tip-at-nail-salon-1898\.html$ /why-tip-at-nail-salon.html [R=301,L]
+RewriteRule ^why-tip-at-nail-salon-1898/?$    /why-tip-at-nail-salon.html [R=301,L]
+
+# Allow extensionless access to .html pages (e.g. /why-tip-at-nail-salon -> why-tip-at-nail-salon.html)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^([^.]+)$ $1.html [L]
+
+# Redirect index.php-style requests to the clean homepage
+RewriteRule ^index\.(php|htm)$ /index.html [R=301,L]
+
+# Cache static assets for performance
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
